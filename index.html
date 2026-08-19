@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acompañándote a reconstruir — Tips legales terremoto Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --card:#FFFFFF;
+    --primary:#17324D;
+    --primary-tint:#E7ECF1;
+    --secondary:#2878B5;
+    --secondary-tint:#E5F0F9;
+    --accent:#F4C95D;
+    --accent-tint:#FDF3DD;
+    --success:#3A8D5D;
+    --success-tint:#E6F3EB;
+    --text-primary:#17202A;
+    --text-secondary:#667085;
+    --line:#E3E7ED;
+    /* Bandera de Colombia en tonos pastel suaves, para acentos y categorías */
+    --flag-yellow-tint:#FBEFCE;
+    --flag-yellow-ink:#9C7A1E;
+    --flag-blue-tint:#DCEAF7;
+    --flag-blue-ink:#2878B5;
+    --flag-red-tint:#FBE3E1;
+    --flag-red-ink:#C96560;
+    --radius:16px;
+    --radius-lg:20px;
+    --shadow-sm:0 2px 10px rgba(23,50,77,0.06);
+    --shadow-md:0 10px 28px rgba(23,50,77,0.12);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text-primary);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Poppins', sans-serif;
+    margin:0;
+    color:var(--primary);
+  }
+  h1{ font-size:clamp(2.1rem, 4.6vw, 3rem); font-weight:700; line-height:1.15; }
+  h2{ font-size:clamp(1.5rem, 3vw, 2rem); font-weight:700; line-height:1.25; }
+  h3{ font-size:1.25rem; font-weight:600; line-height:1.3; }
+  p{ font-size:1rem; color:var(--text-secondary); }
+  button, input, select, textarea{ font-family:inherit; }
+  :focus-visible{ outline:2px solid var(--secondary); outline-offset:2px; }
+  .small{ font-size:0.875rem; }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center;
+    gap:0.6rem;
+    padding:1rem 1.5rem;
+    background:rgba(247,248,250,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-brand{
+    font-family:'Poppins', sans-serif; font-weight:700;
+    font-size:1rem;
+    color:var(--primary);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:5rem 1.5rem 4rem;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-160px; right:-120px;
+    width:380px; height:380px;
+    background:var(--flag-blue-tint);
+    opacity:0.9;
+    border-radius:50%;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-180px; left:-140px;
+    width:420px; height:420px;
+    background:var(--flag-yellow-tint);
+    opacity:0.8;
+    border-radius:50%;
+  }
+  .hero-inner{
+    max-width:760px;
+    margin:0 auto;
+    position:relative;
+  }
+  .hero-inner::after{
+    content:"";
+    position:absolute;
+    top:15%; right:-6%;
+    width:140px; height:140px;
+    background:var(--flag-red-tint);
+    opacity:0.85;
+    border-radius:50%;
+    z-index:-1;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:0.4rem;
+    font-family:'Inter', sans-serif; font-weight:700;
+    font-size:0.8rem;
+    letter-spacing:0.04em;
+    color:var(--flag-yellow-ink);
+    background:var(--flag-yellow-tint);
+    padding:0.5rem 1rem;
+    border-radius:999px;
+    margin:0 0 1.25rem;
+  }
+  .hero-icon{
+    display:inline-block;
+    margin:0 0 1.25rem;
+    filter:drop-shadow(0 4px 10px rgba(23,50,77,0.12));
+  }
+  .hero h1{ margin:0; }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--secondary);
+  }
+  .hero-sub{
+    margin-top:1.25rem;
+    max-width:56ch;
+    font-size:1.125rem;
+    color:var(--text-secondary);
+    line-height:1.6;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.75rem;
+    margin-top:2rem;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.4rem;
+    padding:0.85rem 1.5rem;
+    border-radius:999px;
+    border:none;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    box-shadow:var(--shadow-sm);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+  .btn-primary{ background:var(--secondary); color:#fff; }
+  .btn-outline{ background:#fff; color:var(--primary); border:1.5px solid var(--line); }
+
+  /* ---------- "¿En qué necesitas ayuda?" ---------- */
+  .helper-section{
+    position:relative;
+    max-width:1040px;
+    margin:0 auto;
+    padding:1rem 1.5rem 3rem;
+    overflow:visible;
+  }
+  .helper-section::before{
+    content:"";
+    position:absolute;
+    top:-10px; left:-40px;
+    width:90px; height:90px;
+    background:var(--flag-yellow-tint);
+    opacity:0.9;
+    border-radius:50%;
+    z-index:-1;
+  }
+  .helper-section::after{
+    content:"";
+    position:absolute;
+    bottom:20px; right:-50px;
+    width:120px; height:120px;
+    background:var(--flag-blue-tint);
+    opacity:0.9;
+    border-radius:50%;
+    z-index:-1;
+  }
+  .helper-section h2{ text-align:center; }
+  .helper-sub{
+    text-align:center;
+    max-width:56ch;
+    margin:0.6rem auto 2.25rem;
+    font-size:1.05rem;
+  }
+  .helper-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:1rem;
+  }
+  .helper-card{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0.6rem;
+    text-align:left;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.35rem 1.25rem;
+    cursor:pointer;
+    box-shadow:var(--shadow-sm);
+    transition:transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .helper-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .helper-card.active{ border-color:var(--secondary); box-shadow:var(--shadow-md); }
+  .helper-icon{
+    width:44px; height:44px;
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.35rem;
+    background:var(--icon-bg, var(--secondary-tint));
+  }
+  .helper-card h3{ font-size:1.05rem; margin:0; }
+  .helper-card p{ margin:0; font-size:0.875rem; line-height:1.5; }
+
+  /* ---------- Category filter (secondary, compact) ---------- */
+  .sheet-index{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem;
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 1.5rem 2rem;
+  }
+  .sheet{
+    display:flex;
+    align-items:center;
+    gap:0.4rem;
+    padding:0.55rem 1rem;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--text-primary);
+    cursor:pointer;
+    font-size:0.875rem;
+    font-weight:600;
+    transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .sheet:hover{ border-color:var(--secondary); }
+  .sheet.active{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:#fff;
+  }
+
+  /* ---------- Content grid ---------- */
+  main.content-grid{
+    position:relative;
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 1.5rem 4rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(270px, 1fr));
+    gap:1.25rem;
+  }
+  main.content-grid::before{
+    content:"";
+    position:absolute;
+    top:10%; left:-60px;
+    width:100px; height:100px;
+    background:var(--flag-red-tint);
+    opacity:0.85;
+    border-radius:50%;
+    z-index:-1;
+  }
+  main.content-grid::after{
+    content:"";
+    position:absolute;
+    bottom:5%; right:-45px;
+    width:80px; height:80px;
+    background:var(--flag-yellow-tint);
+    opacity:0.9;
+    border-radius:50%;
+    z-index:-1;
+  }
+  .card{
+    --accent-bg:var(--secondary);
+    --accent-text:#fff;
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.4rem 1.4rem 1.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.75rem;
+    box-shadow:var(--shadow-sm);
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .card-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.4rem; }
+  .tag{
+    font-family:'Inter', sans-serif; font-weight:700;
+    font-size:0.75rem;
+    padding:0.28rem 0.65rem;
+    border-radius:999px;
+  }
+  .tag-video{ background:var(--flag-red-tint); color:var(--flag-red-ink); }
+  .tag-articulo{ background:var(--flag-blue-tint); color:var(--flag-blue-ink); }
+  .tag-tip{ background:var(--flag-yellow-tint); color:var(--flag-yellow-ink); }
+  .tag-base-datos{ background:var(--success-tint); color:var(--success); }
+  .tag-publicacion{ background:var(--flag-blue-tint); color:var(--flag-blue-ink); }
+  .category-pills{ display:flex; flex-wrap:wrap; gap:0.3rem; }
+  .category-pill{
+    font-family:'Inter', sans-serif; font-weight:600;
+    font-size:0.75rem;
+    padding:0.24rem 0.6rem;
+    border-radius:999px;
+    white-space:nowrap;
+    background:var(--pill-bg);
+    color:var(--pill-text);
+  }
+  .card h3{ font-size:1.25rem; color:var(--text-primary); }
+  .card p{ margin:0; color:var(--text-secondary); font-size:1rem; line-height:1.6; }
+  .card a.card-link{
+    margin-top:auto;
+    display:inline-flex;
+    align-items:center;
+    gap:0.4rem;
+    align-self:flex-start;
+    font-size:1rem;
+    font-weight:600;
+    color:#fff;
+    background:var(--success);
+    text-decoration:none;
+    padding:0.7rem 1.3rem;
+    border-radius:999px;
+    box-shadow:var(--shadow-sm);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card a.card-link:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+
+  .empty-state{
+    grid-column:1/-1;
+    border:2px dashed var(--line);
+    border-radius:var(--radius-lg);
+    padding:2.75rem 1.5rem;
+    text-align:center;
+    color:var(--text-secondary);
+    font-size:1rem;
+  }
+  .empty-state strong{ display:block; color:var(--text-primary); font-family:'Poppins', sans-serif; font-weight:600; font-size:1.25rem; margin-bottom:0.5rem; }
+
+  footer{
+    position:relative;
+    padding:2.5rem 1.5rem 1rem;
+    text-align:center;
+    font-size:0.875rem;
+    color:var(--text-secondary);
+  }
+  footer::before{
+    content:"";
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-220px);
+    width:70px; height:70px;
+    background:var(--flag-red-tint);
+    opacity:0.8;
+    border-radius:50%;
+    z-index:-1;
+  }
+
+  .credit-block{
+    max-width:440px;
+    margin:0 auto 3rem;
+    padding:2.25rem 1.5rem 0;
+    text-align:center;
+  }
+  .credit-divider{
+    width:36px;
+    height:2px;
+    background:var(--line);
+    border-radius:999px;
+    margin:0 auto 1.5rem;
+  }
+  .credit-name{
+    font-family:'Poppins', sans-serif;
+    font-size:0.95rem;
+    font-weight:400;
+    color:var(--text-secondary);
+    margin:0 0 0.35rem;
+  }
+  .credit-name strong{
+    font-weight:600;
+    color:var(--primary);
+  }
+  .credit-title{
+    font-size:0.82rem;
+    color:var(--text-secondary);
+    line-height:1.75;
+    margin:0 0 1.5rem;
+  }
+  .credit-contact-label{
+    font-size:0.78rem;
+    color:var(--text-secondary);
+    letter-spacing:0.01em;
+    margin:0 0 0.5rem;
+  }
+  .credit-links{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:0.6rem;
+    flex-wrap:wrap;
+    font-size:0.88rem;
+  }
+  .credit-links a{
+    color:var(--secondary);
+    text-decoration:none;
+    font-weight:600;
+    transition:color 0.15s ease;
+  }
+  .credit-links a:hover{ color:var(--primary); text-decoration:underline; text-underline-offset:2px; }
+  .credit-links .dot-sep{ color:var(--line); }
+
+  @media (max-width: 640px){
+    body{ font-size:15px; }
+    .hero{ padding:3.5rem 1.25rem 2.75rem; }
+    .hero h1{ font-size:clamp(1.9rem, 8vw, 2.4rem); }
+    h2{ font-size:clamp(1.35rem, 6vw, 1.6rem); }
+    .card h3{ font-size:1.1rem; }
+    .btn{ font-size:0.95rem; padding:0.75rem 1.3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="topbar-brand">🤝 Acompañándote a reconstruir</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">💛 Colombia se levanta unida, y aquí también te acompañamos</p>
+      <span class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#EEF5FB"/>
+          <path d="M32 47C18 38 12 29 12 21C12 14.9 16.9 10 23 10C27 10 30.3 12.1 32 15.2C33.7 12.1 37 10 41 10C47.1 10 52 14.9 52 21C52 29 46 38 32 47Z" fill="#E2726D"/>
+          <rect x="19" y="49" width="8.7" height="9" rx="1.5" fill="#F4C95D"/>
+          <rect x="27.7" y="49" width="8.7" height="9" fill="#2878B5"/>
+          <rect x="36.4" y="49" width="8.7" height="9" rx="1.5" fill="#E2726D"/>
+        </svg>
+      </span>
+      <h1>Acompañándote a reconstruir,<br><em>también desde lo legal</em></h1>
+      <p class="hero-sub">Un lugar para reunir videos, artículos y tips legales prácticos para quienes enfrentan las consecuencias del terremoto — con calma, claridad y sin costo.</p>
+      <div class="hero-actions">
+        <a href="#ayuda" class="btn btn-primary">🧭 ¿En qué necesitas ayuda?</a>
+        <a href="#recursos" class="btn btn-outline">📋 Ver todos los recursos</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="helper-section" id="ayuda">
+    <h2>🧭 ¿En qué necesitas ayuda?</h2>
+    <p class="helper-sub">Elige el tema que más se acerque a tu situación y te mostramos los recursos relacionados.</p>
+    <div class="helper-grid" id="helperGrid"></div>
+  </section>
+
+  <nav class="sheet-index" id="sheetIndex">
+    <button class="sheet active" data-category="all">📋 Todo</button>
+    <button class="sheet" data-category="gratuitos">⚖️ Servicios jurídicos gratuitos</button>
+    <button class="sheet" data-category="seguros">🛡️ Seguros – Créditos hipotecarios</button>
+    <button class="sheet" data-category="ayudas-gobierno">🏛️ Ayudas del gobierno</button>
+    <button class="sheet" data-category="laboral">💼 Laboral</button>
+    <button class="sheet" data-category="psicologica">💚 Atención Psicológico-gratuita</button>
+    <button class="sheet" data-category="tips-legales">💡 Tips/orientación legal</button>
+    <button class="sheet" data-category="arrendamiento">🏠 Contratos de arrendamiento</button>
+  </nav>
+
+  <main class="content-grid" id="recursos"></main>
+
+  <footer>
+    ❤️ Hecho con cariño para Colombia. Este espacio es una recopilación comunitaria y no reemplaza la asesoría de un abogado.
+  </footer>
+
+  <div class="credit-block">
+    <div class="credit-divider" aria-hidden="true"></div>
+    <p class="credit-name">Proyecto creado por <strong>Nicolás Sarmiento Rodríguez</strong></p>
+    <p class="credit-title">Abogado de la Universidad Externado de Colombia.<br>Especialista en Derecho Administrativo de la Universidad Nuestra Señora del Rosario.</p>
+    <p class="credit-contact-label">📩 Contacto asesorías jurídicas gratuitas víctimas del terremoto</p>
+    <p class="credit-links">
+      <a href="mailto:nicosarmi3@gmail.com">nicosarmi3@gmail.com</a>
+      <span class="dot-sep">•</span>
+      <a href="https://www.linkedin.com/in/nicol%C3%A1s-sarmiento-rodr%C3%ADguez-a37618192/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </div>
+
+<script>
+(function(){
+  let activeCategory = 'all';
+
+  // Documentos agregados directamente por el equipo del sitio.
+  const SEED_ENTRIES = [
+    {
+      id: 'seed-banco-de-datos',
+      title: 'Asesoría jurídica - Banco de datos de profesionales jurídicos',
+      type: 'base-datos',
+      categories: ['gratuitos'],
+      url: 'https://docs.google.com/spreadsheets/d/1iWyIaQqRs7BhQ8uwCFxxeH-EDe-hleHJNRz1QWOeWOk/edit?usp=sharing',
+      description: 'Banco de datos de profesionales jurídicos dispuestos a llevar asesoría de manera gratuita a los afectados por el terremoto.'
+    },
+    {
+      id: 'seed-duran-osorio',
+      title: 'Asesoría Jurídica - Duran & Osorio',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://www.linkedin.com/feed/update/urn:li:activity:7493711599199916033/',
+      description: 'La Firma Duran & Osorio ofrece orientación jurídica gratuita en asuntos relacionados con la emergencia a quienes la requieran.'
+    },
+    {
+      id: 'seed-adres',
+      title: 'Fondo obligatorio para proteger a los ciudadanos afectados físicamente',
+      type: 'publicacion',
+      categories: ['ayudas-gobierno'],
+      url: 'https://www.instagram.com/p/Db80oY7kZjC/?img_index=1',
+      description: 'La ADRES (la entidad que administra los recursos de la salud) tiene la obligación de responder por ti y tu familia.'
+    },
+    {
+      id: 'seed-probono-1',
+      title: 'Conoce tus Derechos – Fundación ProBono Colombia',
+      type: 'publicacion',
+      categories: ['ayudas-gobierno'],
+      url: 'https://www.instagram.com/p/Db6zslIFOI4/?img_index=1',
+      description: 'Parte 1 - ¿Qué hacer después del terremoto?'
+    },
+    {
+      id: 'seed-probono-2',
+      title: 'Conoce tus Derechos – Fundación ProBono Colombia',
+      type: 'publicacion',
+      categories: ['ayudas-gobierno'],
+      url: 'https://www.instagram.com/p/Db8px7ZlKKd/?img_index=1',
+      description: 'Parte 2 - ¿Qué hacer después del terremoto?'
+    },
+    {
+      id: 'seed-probono-3',
+      title: 'Conoce tus Derechos – Fundación ProBono Colombia',
+      type: 'publicacion',
+      categories: ['seguros'],
+      url: 'https://www.instagram.com/p/DcB5xThFA8z/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
+      description: 'Parte 3 - ¿Qué hacer después del terremoto?'
+    },
+    {
+      id: 'seed-probono-4',
+      title: 'Conoce tus Derechos – Fundación ProBono Colombia',
+      type: 'publicacion',
+      categories: ['laboral'],
+      url: 'https://www.instagram.com/p/Db_d2fUlFvw/?img_index=1',
+      description: 'Parte 4 - ¿Qué hacer después del terremoto?'
+    },
+    {
+      id: 'seed-probono-5',
+      title: 'Conoce tus Derechos – Fundación ProBono Colombia',
+      type: 'publicacion',
+      categories: ['ayudas-gobierno'],
+      url: 'https://www.instagram.com/p/Db_7dDclArx/?img_index=1',
+      description: 'Parte 5 - ¿Qué hacer después del terremoto?'
+    },
+    {
+      id: 'seed-probono-6',
+      title: 'Conoce tus Derechos – Fundación ProBono Colombia',
+      type: 'publicacion',
+      categories: ['seguros'],
+      url: 'https://www.instagram.com/p/DcCbdHnFNT-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
+      description: 'Parte 6 - ¿Qué hacer después del terremoto?'
+    },
+    {
+      id: 'seed-mqmgl',
+      title: 'Asesoría Jurídica - Martínez Quintero Mendoza González Laguado & De La Rosa',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://www.linkedin.com/posts/martinez-quintero-mendoza-gonzalez-laguado-de-la-rosa_en-mart%C3%ADnez-nos-solidarizamos-con-las-v%C3%ADctimas-activity-7492954097424314368-OoFp?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC1MNMsBU6XHtpY6enmv31cIGVp-Tg2rfRw',
+      description: 'El equipo de Seguros y Daños ofrece sus servicios gratuitos, para orientar sin costo a personas naturales que necesiten revisar sus pólizas, entender sus coberturas o preparar sus reclamaciones.'
+    },
+    {
+      id: 'seed-atencion-psicologica',
+      title: 'Atención Psicológica – Virtual gratuita',
+      type: 'publicacion',
+      categories: ['psicologica'],
+      url: 'https://www.instagram.com/p/Db8VUz5zkWL/',
+      description: 'Kreciendo Juntos ofrece sus servicios de acompañamiento psicológico de manera gratuita.'
+    },
+    {
+      id: 'seed-tips-sofiacct',
+      title: 'Tips/orientación legal - Contratos de arrendamiento',
+      type: 'video',
+      categories: ['tips-legales', 'arrendamiento'],
+      url: 'https://www.tiktok.com/@sofiacct_/video/7673183447220817173?fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAad7cxCRT3HXdqGvhIHVgDr7uM2PIStI-qOuU_5tLH2E1y7KbmmkzffoTsol3Q_aem_WeID9AfFsJllKohaDLGo-g',
+      description: 'Orientación legal por medio de videos cortos sobre asuntos de interés en contratos de arrendamiento.'
+    },
+    {
+      id: 'seed-perez-llorca',
+      title: 'Asesoría Jurídica - Pérez-Llorca (Gómez-Pinzón)',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://www.instagram.com/p/Db-7agdEepA/?img_index=1',
+      description: 'La firma Pérez-Llorca ofrece sus servicios gratuitos, para orientar sin costo a personas naturales que necesiten revisar sus pólizas, entender sus coberturas o preparar sus reclamaciones.'
+    },
+    {
+      id: 'seed-urosario',
+      title: 'Asesoría Jurídica – Universidad del Rosario',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://agendamiento.urosario.edu.co/',
+      description: 'El consultorio jurídico de la facultad de jurisprudencia de la Universidad del Rosario presta servicios de manera gratuita a la comunidad luego del terremoto. Instrucciones: 1. Selecciona "usuario externo". 2. Elige la sede centro. 3. Ingresa a la plataforma. 4. Selecciona "consultorio jurídico".'
+    },
+    {
+      id: 'seed-tips-teranabogados',
+      title: 'Tips/orientación legal',
+      type: 'video',
+      categories: ['tips-legales'],
+      url: 'https://www.instagram.com/teranabogados/',
+      description: 'Orientación legal por medio de videos cortos sobre asuntos de interés.'
+    },
+    {
+      id: 'seed-teranabogados',
+      title: 'Asesoría Jurídica - TeranAbogados',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://www.instagram.com/p/Db4Z1-YOLh9/',
+      description: 'La firma TeranAbogados ofrece sus servicios gratuitos, para orientar sin costo a personas naturales que necesiten revisar sus pólizas, reclamaciones a aseguradoras, derechos de petición, acciones de tutela.'
+    },
+    {
+      id: 'seed-tips-orientacion-2',
+      title: 'Tips/orientación legal – Seguros',
+      type: 'video',
+      categories: ['tips-legales', 'seguros'],
+      url: 'https://www.instagram.com/p/Db_B0Cfu8BC/',
+      description: 'Orientación legal por medio de videos cortos sobre asuntos de interés en materia de seguros.'
+    },
+    {
+      id: 'seed-emprendedores-uniandes',
+      title: 'Asesoría Jurídica para emprendedores y empresarios - Clínica Jurídica Empresarial y del Emprendimiento de la Universidad de los Andes',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://www.instagram.com/periodicoalderecho/p/Db9gf-Dh5up/',
+      description: 'La clínica jurídica empresarial y del emprendimiento de la Universidad de los Andes dispone de brigadas jurídicas gratuitas para emprendedores y empresarios afectados por el terremoto.'
+    },
+    {
+      id: 'seed-phr-inmobiliario',
+      title: 'Ficha informativa Inmobiliaria – Posse Herrera Ruiz',
+      type: 'publicacion',
+      categories: ['tips-legales', 'arrendamiento', 'seguros'],
+      url: 'https://phrlegal.com/wp-content/uploads/2026/08/ficha-normativa-i-inmobiliario-i-terremoto-i.pdf?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacx4g1BZgthX06pv6kkv0MV_BNKivIiGxhwWDhQKeKuVcP1uq-sSXLk_Wwi1g_aem_8yF5Pp4xP5zKdwce8KkISA',
+      description: '¿Qué pasa con el arriendo o el crédito hipotecario de una vivienda que hoy no pueden habitar? En Posse Herrera Ruiz preparamos esta guía de orientación legal para acompañar a esas familias en un momento en que la claridad importa más que nunca.'
+    },
+    {
+      id: 'seed-phr-ayudas-estado',
+      title: 'Ficha informativa de trámite y ayudas del Estado – Posse Herrera Ruiz',
+      type: 'publicacion',
+      categories: ['tips-legales', 'ayudas-gobierno'],
+      url: 'https://phrlegal.com/wp-content/uploads/2026/08/cartilla-de-tramites-documentos-y-ayudas-del-estado.pdf?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAae4mq94LtJrLmubiTBxd7TSQkz3jhTHd3IXhRKCVkEB4x5AQ7bOGbWblTGe2g_aem_tWE0Yx6maAMHokvfKj6UHw',
+      description: 'Una guía que explica, de manera sencilla, cómo registrarse como damnificado, solicitar duplicados de documentos, acceder a servicios de salud, solicitar el SISBÉN, conocer las ayudas disponibles y encontrar las principales rutas de atención.'
+    },
+    {
+      id: 'seed-tips-juandgomezp-arrendamiento',
+      title: 'Tips/orientación legal – Contratos de arrendamiento – Abogado Juan David Gómez',
+      type: 'video',
+      categories: ['tips-legales', 'arrendamiento'],
+      url: 'https://www.tiktok.com/@juand.gomezp/video/7673689021578628360',
+      description: 'Orientación legal por medio de videos cortos sobre asuntos de interés en temas de contratos de arrendamiento.'
+    },
+    {
+      id: 'seed-cmm-estudio-legal',
+      title: 'Asesoría Jurídica y Cartilla Legal - CMM Estudio Legal',
+      type: 'publicacion',
+      categories: ['tips-legales', 'gratuitos', 'seguros', 'laboral', 'arrendamiento'],
+      url: 'https://media.licdn.com/dms/document/media/v2/D4D1FAQHJWEl0RqXdAg/feedshare-document-pdf-analyzed/B4DZ_4Ba_hI8AY-/0/1786572555788?e=1787788800&v=beta&t=94Tii5BOBZIcoE_NDKCeU7iLnj0hQkfHZ_gYD6prSzY',
+      description: 'CMM Estudio Legal comparte para conocimiento de las víctimas del terremoto su cartilla legal, en asuntos de arriendos, sucesiones, seguros, laboral y contratos.'
+    },
+    {
+      id: 'seed-cuatrecasas',
+      title: 'Guía Legal - Cuatrecasas',
+      type: 'publicacion',
+      categories: ['tips-legales', 'ayudas-gobierno'],
+      url: 'https://www.cuatrecasas.com/es/latam/penal/art/guia-legal-practica-damnificados-terremoto',
+      description: 'Cuatrecasas comparte información jurídica relevante sobre asuntos de interés para los damnificados del terremoto en Colombia que tuvo lugar el 10 de agosto de 2026.'
+    },
+    {
+      id: 'seed-ppu',
+      title: 'Asesoría Jurídica - Philippi Prietocarrizosa Ferrero DU & Uria (PPU)',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://www.linkedin.com/posts/ppuconcolombia-ugcPost-7494092814427947009-YJR-/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC1MNMsBU6XHtpY6enmv31cIGVp-Tg2rfRw',
+      description: 'PPU se solidariza con las víctimas del terremoto en Colombia. Ponemos a disposición nuestra práctica Pro-bono para brindar orientación y acompañamiento legal a quienes lo requieran. Estamos con Colombia.'
+    },
+    {
+      id: 'seed-icdp-video',
+      title: 'Preguntas y respuestas relacionadas con el terremoto - Instituto Colombiano de Derecho Procesal (ICDP)',
+      type: 'video',
+      categories: ['tips-legales', 'seguros', 'laboral', 'arrendamiento'],
+      url: 'https://www.youtube.com/watch?v=ZILfjMY4k-I',
+      description: 'Foro virtual de preguntas y respuestas relacionadas con el terremoto con el apoyo del Instituto Colombiano de Derecho Procesal (ICDP).'
+    },
+    {
+      id: 'seed-phr-laboral',
+      title: 'Ficha informativa de asuntos laborales – Posse Herrera Ruiz',
+      type: 'publicacion',
+      categories: ['tips-legales', 'laboral'],
+      url: 'https://phrlegal.com/wp-content/uploads/2026/08/cartilla-laboral-1.pdf',
+      description: 'Después del sismo, el trabajo puede verse afectado. Y con ello surgen preguntas que necesitan respuestas claras. ¿Qué pasa si no puedes asistir a trabajar por la emergencia? ¿Tienes derecho a una licencia de calamidad doméstica? ¿Qué ocurre si perdiste a un familiar? ¿Puedes retirar tus cesantías para reparar tu vivienda? ¿Qué sucede si sufriste un accidente mientras trabajabas?'
+    },
+    {
+      id: 'seed-phr-beneficios-derechos',
+      title: 'Ficha informativa de beneficios y derechos – Posse Herrera Ruiz',
+      type: 'publicacion',
+      categories: ['tips-legales', 'gratuitos'],
+      url: 'https://phrlegal.com/terremoto-orientacion-legal',
+      description: 'Desde Posse Herrera Ruiz reunimos información práctica sobre ayudas humanitarias, alivios financieros y tributarios, vivienda, servicios públicos, procesos judiciales, medidas aduaneras, seguros y otros mecanismos de apoyo que pueden resultar aplicables a las personas y comunidades afectadas por el terremoto del 10 de agosto de 2026.'
+    },
+    {
+      id: 'seed-esguerra-jhr',
+      title: 'Asesoría Jurídica - Esguerra JHR.',
+      type: 'publicacion',
+      categories: ['gratuitos'],
+      url: 'https://www.linkedin.com/feed/update/urn:li:activity:7494142635629203456/',
+      description: 'Desde Esguerra JHR, Andersen y Wise JHR nos solidarizamos con las personas y comunidades afectadas por el reciente terremoto. Ponemos a disposición orientación legal para quienes la necesiten o si conoce a alguien que requiera apoyo.'
+    },
+    {
+      id: 'seed-perez-llorca-boletin-seguros',
+      title: 'Ficha informativa boletín seguros - Pérez-Llorca (Gómez-Pinzón)',
+      type: 'publicacion',
+      categories: ['tips-legales', 'seguros'],
+      url: 'https://www.perezllorca.com/wp-content/uploads/2026/08/Boletin-Seguros-Agosto.pdf',
+      description: 'Ante las consecuencias del terremoto, Pérez-Llorca (Gómez-Pinzón) comparte información jurídica relevante. Entérate qué hacer frente a los daños ocasionados por el terremoto, cómo documentarlos y qué aspectos debes tener en cuenta al presentar una reclamación ante tu aseguradora.'
+    },
+    {
+      id: 'seed-perez-llorca-boletin-laboral',
+      title: 'Ficha informativa boletín laboral - Pérez-Llorca (Gómez-Pinzón)',
+      type: 'publicacion',
+      categories: ['tips-legales', 'laboral'],
+      url: 'https://www.perezllorca.com/wp-content/uploads/2026/08/Boletin-Laboral-14-agosto-2026.pdf',
+      description: 'Ante las consecuencias del terremoto, Pérez-Llorca (Gómez-Pinzón) comparte información jurídica relevante. Conoce qué pueden hacer los empleadores frente a la crisis que atraviesa el suroccidente del país como consecuencia del terremoto.'
+    },
+    {
+      id: 'seed-probono-manual-desastres',
+      title: 'Manual Legal de Desastres Naturales - Fundación ProBono Colombia',
+      type: 'publicacion',
+      categories: ['tips-legales', 'seguros', 'laboral', 'arrendamiento'],
+      url: 'https://drive.google.com/file/d/1YoYE7-H95oZUX8o-X6exI7akbn1slLBB/view',
+      description: 'La Fundación Probono Colombia comparte el Manual legal de desastres naturales, que explica en lenguaje sencillo los derechos de las personas damnificadas: Registro Único de Damnificados, ayuda humanitaria, auxilio de arriendo, seguros y obligaciones laborales, bancarias e inmobiliarias.'
+    },
+    {
+      id: 'seed-ambito-juridico-seguro-terremoto',
+      title: 'El seguro de terremoto en los inmuebles hipotecados - Ámbito Jurídico',
+      type: 'publicacion',
+      categories: ['tips-legales', 'seguros'],
+      url: 'https://www.ambitojuridico.com/noticias/actualidad/analisis-el-seguro-de-terremoto-en-los-inmuebles-hipotecados',
+      description: 'Cómo opera, desde la perspectiva del derecho de seguros y del derecho financiero colombiano, el amparo de terremoto que acompaña a todo inmueble adquirido mediante crédito hipotecario.'
+    },
+    {
+      id: 'seed-asuntoslegales-adres-indemnizaciones',
+      title: 'Adres reconoce indemnizaciones y atención en salud para víctimas del terremoto - Asuntos Legales',
+      type: 'publicacion',
+      categories: ['tips-legales', 'ayudas-gobierno'],
+      url: 'https://www.asuntoslegales.com.co/actualidad/adres-reconoce-indemnizaciones-y-atencion-en-salud-para-victimas-del-terremoto-4461428?utm_medium=Social&utm_source=LinkedIn#Echobox=1787140388-1',
+      description: 'Las víctimas de terremotos pueden acceder a atención gratuita en salud e indemnizaciones por muerte, gastos funerarios o incapacidad permanente.'
+    },
+    {
+      id: 'seed-aviso-aseguradora-plazo',
+      title: 'El aviso a la aseguradora sí tiene un término corto —art. 1075 C.Co.— pero no avisar en 3 días NO le quita la cobertura',
+      type: 'video',
+      categories: ['tips-legales', 'seguros'],
+      url: 'https://www.instagram.com/reel/DcMdX0jszk-/',
+      description: 'El aviso a la aseguradora sí tiene un término corto —art. 1075 C.Co.— pero no avisar en 3 días NO le quita la cobertura. La reclamación prescribe a los 2 años (art. 1081 C.Co.), según las condiciones de su póliza.'
+    }
+  ];
+
+  const categoryLabels = {
+    gratuitos: '⚖️ Servicios jurídicos gratuitos',
+    seguros: '🛡️ Seguros – Créditos hipotecarios',
+    'ayudas-gobierno': '🏛️ Ayudas del gobierno',
+    laboral: '💼 Laboral',
+    psicologica: '💚 Atención Psicológico-gratuita',
+    'tips-legales': '💡 Tips/orientación legal',
+    arrendamiento: '🏠 Contratos de arrendamiento'
+  };
+  const typeLabels = {
+    video: '🎥 Video',
+    articulo: '📄 Artículo',
+    tip: '💡 Tip corto',
+    'base-datos': '🗂️ Base de datos',
+    publicacion: '📢 Publicación'
+  };
+
+  // Colores de identidad por categoría (paleta: azul oscuro, azul, amarillo cálido).
+  // El verde queda reservado para la acción positiva "Ver documento".
+  // Identidad por categoría con los 3 colores de la bandera en tono pastel;
+  // el verde queda exclusivo para la acción "Ver documento".
+  const categoryPill = {
+    gratuitos: { bg: 'var(--flag-blue-tint)', text: 'var(--flag-blue-ink)', icon: 'var(--flag-blue-tint)' },
+    seguros: { bg: 'var(--flag-red-tint)', text: 'var(--flag-red-ink)', icon: 'var(--flag-red-tint)' },
+    'ayudas-gobierno': { bg: 'var(--flag-yellow-tint)', text: 'var(--flag-yellow-ink)', icon: 'var(--flag-yellow-tint)' },
+    laboral: { bg: 'var(--flag-blue-tint)', text: 'var(--flag-blue-ink)', icon: 'var(--flag-blue-tint)' },
+    psicologica: { bg: 'var(--flag-red-tint)', text: 'var(--flag-red-ink)', icon: 'var(--flag-red-tint)' },
+    'tips-legales': { bg: 'var(--flag-yellow-tint)', text: 'var(--flag-yellow-ink)', icon: 'var(--flag-yellow-tint)' },
+    arrendamiento: { bg: 'var(--flag-blue-tint)', text: 'var(--flag-blue-ink)', icon: 'var(--flag-blue-tint)' }
+  };
+  const defaultPill = { bg: 'var(--flag-blue-tint)', text: 'var(--flag-blue-ink)', icon: 'var(--flag-blue-tint)' };
+
+  function getCategories(entry){
+    return entry.categories || (entry.category ? [entry.category] : []);
+  }
+
+  // ---------- Sección "¿En qué necesitas ayuda?" ----------
+  const HELPER_CATEGORIES = [
+    { key: 'gratuitos', icon: '⚖️', title: 'Asesoría legal gratuita', desc: 'Firmas y consultorios jurídicos ofreciendo orientación sin costo.' },
+    { key: 'seguros', icon: '🛡️', title: 'Seguros y créditos hipotecarios', desc: 'Cómo reclamar tu póliza y entender tus coberturas.' },
+    { key: 'ayudas-gobierno', icon: '🏛️', title: 'Ayudas del gobierno', desc: 'Trámites, subsidios y rutas oficiales de apoyo.' },
+    { key: 'laboral', icon: '💼', title: 'Situación laboral', desc: 'Tus derechos como trabajador durante la emergencia.' },
+    { key: 'psicologica', icon: '💚', title: 'Apoyo psicológico', desc: 'Acompañamiento emocional gratuito y virtual.' },
+    { key: 'tips-legales', icon: '💡', title: 'Tips y orientación legal', desc: 'Videos cortos y explicaciones prácticas.' },
+    { key: 'arrendamiento', icon: '🏠', title: 'Contratos de arrendamiento', desc: 'Qué hacer si tu vivienda arrendada resultó afectada.' }
+  ];
+
+  const helperGrid = document.getElementById('helperGrid');
+
+  function renderHelperGrid(){
+    helperGrid.innerHTML = '';
+    HELPER_CATEGORIES.forEach(h => {
+      const count = SEED_ENTRIES.filter(e => getCategories(e).includes(h.key)).length;
+      const pill = categoryPill[h.key] || defaultPill;
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'helper-card';
+      card.dataset.category = h.key;
+
+      const icon = document.createElement('div');
+      icon.className = 'helper-icon';
+      icon.style.setProperty('--icon-bg', pill.icon);
+      icon.textContent = h.icon;
+      card.appendChild(icon);
+
+      const title = document.createElement('h3');
+      title.textContent = h.title;
+      card.appendChild(title);
+
+      const desc = document.createElement('p');
+      desc.textContent = h.desc + (count ? ` (${count} recurso${count === 1 ? '' : 's'})` : '');
+      card.appendChild(desc);
+
+      card.addEventListener('click', () => selectCategory(h.key, true));
+      helperGrid.appendChild(card);
+    });
+  }
+
+  function selectCategory(category, scrollToResults){
+    activeCategory = category;
+    document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('active', s.dataset.category === category));
+    document.querySelectorAll('.helper-card').forEach(c => c.classList.toggle('active', c.dataset.category === category));
+    render();
+    if(scrollToResults){
+      document.getElementById('recursos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  const grid = document.getElementById('recursos');
+
+  function render(){
+    grid.innerHTML = '';
+    const visible = activeCategory === 'all'
+      ? SEED_ENTRIES
+      : SEED_ENTRIES.filter(e => getCategories(e).includes(activeCategory));
+
+    if(visible.length === 0){
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.innerHTML = '<strong>📭 Todavía no hay documentos aquí</strong>';
+      grid.appendChild(empty);
+      return;
+    }
+
+    visible.slice().sort((a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' })).forEach(entry => {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+      const tag = document.createElement('span');
+      tag.className = 'tag tag-' + entry.type;
+      tag.textContent = typeLabels[entry.type] || entry.type;
+      top.appendChild(tag);
+      const pillWrap = document.createElement('div');
+      pillWrap.className = 'category-pills';
+      getCategories(entry).forEach(c => {
+        const pill = document.createElement('span');
+        pill.className = 'category-pill';
+        const catPill = categoryPill[c] || defaultPill;
+        pill.style.setProperty('--pill-bg', catPill.bg);
+        pill.style.setProperty('--pill-text', catPill.text);
+        pill.textContent = categoryLabels[c] || c;
+        pillWrap.appendChild(pill);
+      });
+      top.appendChild(pillWrap);
+      card.appendChild(top);
+
+      const h3 = document.createElement('h3');
+      h3.textContent = entry.title;
+      card.appendChild(h3);
+
+      const p = document.createElement('p');
+      p.textContent = entry.description;
+      card.appendChild(p);
+
+      if(entry.url){
+        const a = document.createElement('a');
+        a.className = 'card-link';
+        a.href = entry.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = '🔗 Ver documento →';
+        card.appendChild(a);
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  const sheetIndex = document.getElementById('sheetIndex');
+  sheetIndex.addEventListener('click', (e) => {
+    const btn = e.target.closest('.sheet');
+    if(!btn) return;
+    selectCategory(btn.dataset.category, false);
+  });
+
+  renderHelperGrid();
+  render();
+})();
+</script>
+</body>
+</html>
